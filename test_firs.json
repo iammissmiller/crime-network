@@ -1,0 +1,12 @@
+[
+  {
+    "id": "T-001",
+    "text": "Kiran Das was stopped in Noida driving a car UP 16 AB 4567. His phone number is 9000012345.",
+    "expected": [
+      ["PERSON", "Kiran Das"],
+      ["LOCATION", "Noida"],
+      ["VEHICLE", "UP16AB4567"],
+      ["PHONE", "9000012345"]
+    ]
+  }
+]

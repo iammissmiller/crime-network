@@ -1,6 +1,7 @@
 """Milestone 1: pull entities out of FIR text."""
 import json
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -61,7 +62,8 @@ def main():
 
     nlp = spacy.load("en_core_web_sm")
     add_rules(nlp)
-    firs = json.loads((HERE / "firs.json").read_text(encoding="utf-8"))
+    name = sys.argv[1] if len(sys.argv) > 1 else "firs.json"
+    firs = json.loads((HERE / name).read_text(encoding="utf-8"))
 
     results = []
     for fir in firs:
