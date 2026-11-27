@@ -1,0 +1,387 @@
+[
+  {
+    "fir_id": "FIR-001",
+    "type": "PERSON",
+    "value": "Meena Joshi",
+    "text": "Meena Joshi",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-001",
+    "type": "PERSON",
+    "value": "Ravi Kumar",
+    "text": "Ravi Kumar",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-001",
+    "type": "PERSON",
+    "value": "Karol Bagh",
+    "text": "Karol Bagh",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-001",
+    "type": "LOCATION",
+    "value": "Delhi",
+    "text": "Delhi",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-001",
+    "type": "PHONE",
+    "value": "9000011111",
+    "text": "9000011111",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-001",
+    "type": "VEHICLE",
+    "value": "DL01AB1234",
+    "text": "DL 01 AB 1234",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-002",
+    "type": "LOCATION",
+    "value": "Rohini",
+    "text": "Rohini",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-002",
+    "type": "PERSON",
+    "value": "Suresh Yadav",
+    "text": "Suresh Yadav",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-002",
+    "type": "PERSON",
+    "value": "R. Kumar",
+    "text": "R. Kumar",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-002",
+    "type": "PHONE",
+    "value": "9000022222",
+    "text": "90000 22222",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-002",
+    "type": "PHONE",
+    "value": "9000011111",
+    "text": "+91 9000011111",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-002",
+    "type": "VEHICLE",
+    "value": "DL05CD5678",
+    "text": "DL-05-CD-5678",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-003",
+    "type": "PERSON",
+    "value": "Verma",
+    "text": "Verma",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-003",
+    "type": "PERSON",
+    "value": "Lajpat Nagar",
+    "text": "Lajpat Nagar",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-003",
+    "type": "PHONE",
+    "value": "9000033333",
+    "text": "9000033333",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-003",
+    "type": "ACCOUNT",
+    "value": "501100223344",
+    "text": "501100223344",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-004",
+    "type": "ORG",
+    "value": "Imran Sheikh",
+    "text": "Imran Sheikh",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-004",
+    "type": "PERSON",
+    "value": "Ravi Kumar",
+    "text": "Ravi Kumar",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-004",
+    "type": "LOCATION",
+    "value": "Paharganj",
+    "text": "Paharganj",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-004",
+    "type": "LOCATION",
+    "value": "Delhi",
+    "text": "Delhi",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-004",
+    "type": "PERSON",
+    "value": "Imran Sheikh",
+    "text": "Imran Sheikh",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-004",
+    "type": "PHONE",
+    "value": "9000044444",
+    "text": "9000044444",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-004",
+    "type": "VEHICLE",
+    "value": "HR26EF9012",
+    "text": "HR 26 EF 9012",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-005",
+    "type": "ORG",
+    "value": "Mumbai Police",
+    "text": "Mumbai Police",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-005",
+    "type": "PERSON",
+    "value": "Arjun Mehta",
+    "text": "Arjun Mehta",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-005",
+    "type": "ORG",
+    "value": "Blue Star Logistics",
+    "text": "Blue Star Logistics",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-005",
+    "type": "ORG",
+    "value": "Imran Sheikh",
+    "text": "Imran Sheikh",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-005",
+    "type": "ORG",
+    "value": "MH",
+    "text": "MH",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-005",
+    "type": "LOCATION",
+    "value": "Andheri",
+    "text": "Andheri",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-005",
+    "type": "PHONE",
+    "value": "9000055555",
+    "text": "9000055555",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-005",
+    "type": "VEHICLE",
+    "value": "MH04GH3456",
+    "text": "MH 04 GH 3456",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-006",
+    "type": "PERSON",
+    "value": "Farhan Ali",
+    "text": "Farhan Ali",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-006",
+    "type": "LOCATION",
+    "value": "Thane",
+    "text": "Thane",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-006",
+    "type": "PERSON",
+    "value": "Arjun Mehta",
+    "text": "Arjun Mehta",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-006",
+    "type": "PHONE",
+    "value": "9000066666",
+    "text": "9000066666",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-006",
+    "type": "VEHICLE",
+    "value": "MH04GH3456",
+    "text": "MH04GH3456",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-007",
+    "type": "ORG",
+    "value": "Bank",
+    "text": "Bank",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-007",
+    "type": "PERSON",
+    "value": "Vikram Singh",
+    "text": "Vikram Singh",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-007",
+    "type": "ORG",
+    "value": "Pune",
+    "text": "Pune",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-007",
+    "type": "ORG",
+    "value": "Blue Star Logistics",
+    "text": "Blue Star Logistics",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-007",
+    "type": "PHONE",
+    "value": "9000077777",
+    "text": "+91-9000077777",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-007",
+    "type": "ACCOUNT",
+    "value": "602200334455",
+    "text": "602200334455",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-008",
+    "type": "PERSON",
+    "value": "Ravi Kumar",
+    "text": "Ravi Kumar",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-008",
+    "type": "LOCATION",
+    "value": "Jaipur",
+    "text": "Jaipur",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-008",
+    "type": "PHONE",
+    "value": "9000088888",
+    "text": "9000088888",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-008",
+    "type": "VEHICLE",
+    "value": "RJ14JK7890",
+    "text": "RJ 14 JK 7890",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-009",
+    "type": "PERSON",
+    "value": "Pooja Nair",
+    "text": "Pooja Nair",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-009",
+    "type": "LOCATION",
+    "value": "Saket",
+    "text": "Saket",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-009",
+    "type": "LOCATION",
+    "value": "Delhi",
+    "text": "Delhi",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-009",
+    "type": "PHONE",
+    "value": "9000099999",
+    "text": "9000099999",
+    "method": "regex"
+  },
+  {
+    "fir_id": "FIR-010",
+    "type": "PERSON",
+    "value": "Imran Sheikh",
+    "text": "Imran Sheikh",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-010",
+    "type": "ORG",
+    "value": "Gurugram",
+    "text": "Gurugram",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-010",
+    "type": "PERSON",
+    "value": "Farhan Ali",
+    "text": "Farhan Ali",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-010",
+    "type": "PERSON",
+    "value": "Deepak Verma",
+    "text": "Deepak Verma",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "FIR-010",
+    "type": "PHONE",
+    "value": "9000044444",
+    "text": "9000044444",
+    "method": "regex"
+  }
+]
