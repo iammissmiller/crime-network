@@ -1,0 +1,289 @@
+[
+  {
+    "fir_id": "T-001",
+    "type": "PERSON",
+    "value": "Harpreet Kaur",
+    "text": "Harpreet Kaur",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-001",
+    "type": "LOCATION",
+    "value": "Model Town",
+    "text": "Model Town",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-001",
+    "type": "LOCATION",
+    "value": "Ludhiana",
+    "text": "Ludhiana",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-001",
+    "type": "PHONE",
+    "value": "9000112345",
+    "text": "9000112345",
+    "method": "regex"
+  },
+  {
+    "fir_id": "T-002",
+    "type": "LOCATION",
+    "value": "Whitefield",
+    "text": "Whitefield",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-002",
+    "type": "PERSON",
+    "value": "Joseph D'Souza",
+    "text": "Joseph D'Souza",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-002",
+    "type": "PERSON",
+    "value": "Greenleaf Exports",
+    "text": "Greenleaf Exports",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-002",
+    "type": "VEHICLE",
+    "value": "KA03MN7788",
+    "text": "KA 03 MN 7788",
+    "method": "regex"
+  },
+  {
+    "fir_id": "T-003",
+    "type": "PERSON",
+    "value": "Nandini Rao",
+    "text": "Nandini Rao",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-003",
+    "type": "PERSON",
+    "value": "Rao",
+    "text": "Rao",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-003",
+    "type": "ACCOUNT",
+    "value": "712233445566",
+    "text": "712233445566",
+    "method": "regex"
+  },
+  {
+    "fir_id": "T-004",
+    "type": "PERSON",
+    "value": "Salim Qureshi",
+    "text": "Salim Qureshi",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-004",
+    "type": "LOCATION",
+    "value": "Bittu",
+    "text": "Bittu",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-004",
+    "type": "LOCATION",
+    "value": "Howrah",
+    "text": "Howrah",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-004",
+    "type": "ORG",
+    "value": "Qureshi",
+    "text": "Qureshi",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-004",
+    "type": "PHONE",
+    "value": "9000123456",
+    "text": "+91 90001-23456",
+    "method": "regex"
+  },
+  {
+    "fir_id": "T-005",
+    "type": "PERSON",
+    "value": "Sunrise Pharma",
+    "text": "Sunrise Pharma",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-005",
+    "type": "PERSON",
+    "value": "Anil Deshpande",
+    "text": "Anil Deshpande",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-005",
+    "type": "PERSON",
+    "value": "Surat",
+    "text": "Surat",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-005",
+    "type": "VEHICLE",
+    "value": "GJ01TX4521",
+    "text": "GJ-01-TX-4521",
+    "method": "regex"
+  },
+  {
+    "fir_id": "T-006",
+    "type": "PERSON",
+    "value": "Lakshmi Menon",
+    "text": "Lakshmi Menon",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-006",
+    "type": "LOCATION",
+    "value": "Kochi",
+    "text": "Kochi",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-006",
+    "type": "ORG",
+    "value": "Coastal Marine Foods",
+    "text": "Coastal Marine Foods",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-006",
+    "type": "PHONE",
+    "value": "9000134567",
+    "text": "9000134567",
+    "method": "regex"
+  },
+  {
+    "fir_id": "T-007",
+    "type": "ORG",
+    "value": "CCTV",
+    "text": "CCTV",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-007",
+    "type": "ORG",
+    "value": "Prakash",
+    "text": "Prakash",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-007",
+    "type": "VEHICLE",
+    "value": "TN09BZ0042",
+    "text": "TN09 BZ 0042",
+    "method": "regex"
+  },
+  {
+    "fir_id": "T-008",
+    "type": "PERSON",
+    "value": "Cyber Cell",
+    "text": "Cyber Cell",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-008",
+    "type": "ORG",
+    "value": "Hyderabad",
+    "text": "Hyderabad",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-008",
+    "type": "LOCATION",
+    "value": "Secunderabad",
+    "text": "Secunderabad",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-008",
+    "type": "ACCOUNT",
+    "value": "823344556677",
+    "text": "823344556677",
+    "method": "regex"
+  },
+  {
+    "fir_id": "T-009",
+    "type": "PERSON",
+    "value": "Mohd",
+    "text": "Mohd",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-009",
+    "type": "PERSON",
+    "value": "Irfan",
+    "text": "Irfan",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-009",
+    "type": "LOCATION",
+    "value": "Aminabad",
+    "text": "Aminabad",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-009",
+    "type": "PERSON",
+    "value": "Raja Bhai",
+    "text": "Raja Bhai",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-009",
+    "type": "PHONE",
+    "value": "9000145678",
+    "text": "90001 45678",
+    "method": "regex"
+  },
+  {
+    "fir_id": "T-010",
+    "type": "PERSON",
+    "value": "Marwar Roadlines",
+    "text": "Marwar Roadlines",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-010",
+    "type": "LOCATION",
+    "value": "Jodhpur",
+    "text": "Jodhpur",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-010",
+    "type": "PERSON",
+    "value": "Cleaner Sunil Bishnoi",
+    "text": "Cleaner Sunil Bishnoi",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-010",
+    "type": "PERSON",
+    "value": "Hanuman Ram",
+    "text": "Hanuman Ram",
+    "method": "spacy"
+  },
+  {
+    "fir_id": "T-010",
+    "type": "VEHICLE",
+    "value": "RJ19GA3321",
+    "text": "RJ 19 GA 3321",
+    "method": "regex"
+  }
+]

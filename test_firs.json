@@ -1,12 +1,22 @@
 [
-  {
-    "id": "T-001",
-    "text": "Kiran Das was stopped in Noida driving a car UP 16 AB 4567. His phone number is 9000012345.",
-    "expected": [
-      ["PERSON", "Kiran Das"],
-      ["LOCATION", "Noida"],
-      ["VEHICLE", "UP16AB4567"],
-      ["PHONE", "9000012345"]
-    ]
-  }
+  {"id": "T-001", "text": "A complaint was lodged by Harpreet Kaur, who lives in Model Town, Ludhiana. She said an unknown man rang her twice from 9000112345 and asked for money.",
+   "expected": [["PERSON", "Harpreet Kaur"], ["LOCATION", "Model Town"], ["LOCATION", "Ludhiana"], ["PHONE", "9000112345"]]},
+  {"id": "T-002", "text": "Constables flagged down a jeep, registration KA 03 MN 7788, close to Whitefield. Its driver gave his name as Joseph D'Souza and said the jeep belongs to Greenleaf Exports.",
+   "expected": [["VEHICLE", "KA03MN7788"], ["LOCATION", "Whitefield"], ["PERSON", "Joseph D'Souza"], ["ORG", "Greenleaf Exports"]]},
+  {"id": "T-003", "text": "Rs 2,40,000 was moved from account no. 712233445566 to an account run by Nandini Rao. Rao told officers that she does not know the sender.",
+   "expected": [["ACCOUNT", "712233445566"], ["PERSON", "Nandini Rao"], ["PERSON", "Rao"]]},
+  {"id": "T-004", "text": "According to a source, Salim Qureshi and one Bittu meet every Friday in Howrah. Qureshi uses the number +91 90001-23456.",
+   "expected": [["PERSON", "Salim Qureshi"], ["PERSON", "Bittu"], ["LOCATION", "Howrah"], ["PERSON", "Qureshi"], ["PHONE", "9000123456"]]},
+  {"id": "T-005", "text": "The manager of Sunrise Pharma, Anil Deshpande, reported that a delivery van (GJ-01-TX-4521) did not reach its warehouse in Surat.",
+   "expected": [["ORG", "Sunrise Pharma"], ["PERSON", "Anil Deshpande"], ["VEHICLE", "GJ01TX4521"], ["LOCATION", "Surat"]]},
+  {"id": "T-006", "text": "Mobile no. 9000134567 was found switched off after the incident. It is registered to Lakshmi Menon of Kochi, who works at Coastal Marine Foods.",
+   "expected": [["PHONE", "9000134567"], ["PERSON", "Lakshmi Menon"], ["LOCATION", "Kochi"], ["ORG", "Coastal Marine Foods"]]},
+  {"id": "T-007", "text": "CCTV footage shows two men leaving on a black scooter numbered TN09 BZ 0042. Witness Gurmeet identified one of them as Prakash alias Pappu.",
+   "expected": [["VEHICLE", "TN09BZ0042"], ["PERSON", "Gurmeet"], ["PERSON", "Prakash"], ["PERSON", "Pappu"]]},
+  {"id": "T-008", "text": "Cyber Cell officials in Hyderabad said funds were credited to A/c 823344556677 and withdrawn the same evening at Secunderabad.",
+   "expected": [["ORG", "Cyber Cell"], ["LOCATION", "Hyderabad"], ["ACCOUNT", "823344556677"], ["LOCATION", "Secunderabad"]]},
+  {"id": "T-009", "text": "I, Mohd. Irfan, resident of Aminabad, state that my cousin's phone, 90001 45678, has been receiving threats from a caller who calls himself Raja Bhai.",
+   "expected": [["PERSON", "Mohd. Irfan"], ["LOCATION", "Aminabad"], ["PHONE", "9000145678"], ["PERSON", "Raja Bhai"]]},
+  {"id": "T-010", "text": "A truck bearing number RJ 19 GA 3321 owned by Marwar Roadlines was intercepted near Jodhpur. Cleaner Sunil Bishnoi was taken into custody; driver Hanuman Ram fled.",
+   "expected": [["VEHICLE", "RJ19GA3321"], ["ORG", "Marwar Roadlines"], ["LOCATION", "Jodhpur"], ["PERSON", "Sunil Bishnoi"], ["PERSON", "Hanuman Ram"]]}
 ]
