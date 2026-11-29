@@ -60,7 +60,8 @@ def add_rules(nlp):
 def main():
     import spacy
 
-    nlp = spacy.load("en_core_web_sm")
+    model = sys.argv[2] if len(sys.argv) > 2 else "en_core_web_sm"
+    nlp = spacy.load(model)
     add_rules(nlp)
     name = sys.argv[1] if len(sys.argv) > 1 else "firs.json"
     firs = json.loads((HERE / name).read_text(encoding="utf-8"))
