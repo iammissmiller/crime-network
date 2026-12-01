@@ -3,3 +3,4 @@ __pycache__/
 entities.json
 .env
 data/
+stage5_results.json
