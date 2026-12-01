@@ -4,86 +4,108 @@ Minor project based on problem statement 26189. The project uses fictional data 
 
 The pipeline extracts entities from FIRs and intelligence reports, matches mentions to a fictional registry, loads records and accepted matches into Neo4j, and produces rankings and pattern flags with source record IDs.
 
-## 1. Set up Python
+## 1. Get the project and set up Python
 
-Use **Python 3.12** on Windows. Open PowerShell in the project folder. If you downloaded the repository ZIP, extract it first and open the folder containing `generate.py`, `extract.py`, and `load_graph.py`.
+This guide supports Windows, macOS, and Linux. Install **Python 3.12**. For the full graph pipeline, you also need a running Neo4j instance. The Docker setup below works across all three platforms, and the CSV-only analysis can run without Neo4j.
 
-For the original project checkout, use:
+Clone the repository or extract its ZIP. Open a terminal in the repository root, where `generate.py`, `extract.py`, and `load_graph.py` are located:
 
-```powershell
-Set-Location 'E:\minor project\crime-network'
+```sh
+git clone https://github.com/iammissmiller/crime-network.git
+cd crime-network
 ```
 
-Create the virtual environment and install the dependencies once. If the project already has a working `venv`, skip the first line.
+**Windows PowerShell**
 
 ```powershell
 py -3.12 -m venv venv
-$py = '.\venv\Scripts\python.exe'
-& $py -m pip install "spacy>=3.8,<3.9" rapidfuzz neo4j
-& $py -m spacy download en_core_web_lg
+.\venv\Scripts\Activate.ps1
 ```
 
-The commands below use `$py`, so there is no activation step. When you open a new PowerShell session, return to the project folder and set `$py = '.\venv\Scripts\python.exe'` again.
+**macOS or Linux (Bash or Zsh)**
+
+```sh
+python3.12 -m venv venv
+source venv/bin/activate
+```
+
+Run the remaining commands from the repository root with this environment active. On Windows, if PowerShell blocks activation, substitute `.\venv\Scripts\python.exe` for `python` in the commands below.
+
+```sh
+python -m pip install "spacy>=3.8,<3.9" rapidfuzz neo4j
+python -m spacy download en_core_web_lg
+```
 
 ## 2. Generate the Stage 2 data
 
-```powershell
-& $py generate.py --seed 42
+```sh
+python generate.py --seed 42
 ```
 
 This generates 11 files under `data/`, including the registry, calls, transactions, incident, FIRs, surveillance, social media, criminal history, intelligence reports, and evaluation inputs. Seed 42 produces **500 people, 100,000 calls, 20,000 transfers, and 2,000 FIRs**. Keep this seed for the reference results below.
 
 ## 3. Run Stage 1 extraction on the generated reports
 
-Both extraction runs write to the same root-level `entities.json`. Copy each successful result into `data/` before running extraction on the next source.
+Both extraction runs write to the same root-level `entities.json`. Wait for each command to print its save message before copying its output. If extraction errors, stop there and fix the error before proceeding.
 
-```powershell
-& $py extract.py data/synthetic_firs.json | Select-Object -Last 5
-if ($LASTEXITCODE -ne 0) { throw 'FIR extraction failed' }
-Copy-Item .\entities.json .\data\fir_entities.json -Force
+Extract and preserve the FIR results, then score them:
 
-& $py evaluate.py data/synthetic_fir_answers.json data/fir_entities.json |
-    Select-Object -First 5
+```sh
+python extract.py data/synthetic_firs.json
+python -c "from shutil import copyfile; copyfile('entities.json', 'data/fir_entities.json')"
+python evaluate.py data/synthetic_fir_answers.json data/fir_entities.json
+```
 
-& $py extract.py data/intelligence_reports.json | Select-Object -Last 5
-if ($LASTEXITCODE -ne 0) { throw 'Intelligence extraction failed' }
-Copy-Item .\entities.json .\data\intelligence_entities.json -Force
+Extract and preserve the intelligence results:
+
+```sh
+python extract.py data/intelligence_reports.json
+python -c "from shutil import copyfile; copyfile('entities.json', 'data/intelligence_entities.json')"
 ```
 
 The FIR evaluation prints precision, recall, and F1. The generated FIRs are a synthetic extraction benchmark. The two input files for the Stage 3 matcher are now `data/fir_entities.json` and `data/intelligence_entities.json`.
 
 ## 4. Run Stage 3 entity matching
 
-```powershell
-& $py match.py
-& $py score_matching.py
+```sh
+python match.py
+python score_matching.py
 ```
 
 `match.py` writes `data/matches.json`. Each decision identifies its source and carries the observed name, outcome, and reason. Review and unmatched outcomes remain available for inspection. `score_matching.py` uses the answer key to report correct matches, wrong matches, review cases, and misses alongside exact-name baselines.
 
 ## 5. Start Neo4j for Stage 4
 
-The project was verified with **Neo4j Community 2026.10.2** and **JDK 21**. Install JDK 21, check it with `java -version`, and download the Community Windows ZIP from the [Neo4j Deployment Center](https://neo4j.com/deployment-center/). Extract it outside the project folder. If Neo4j is already running at `bolt://localhost:7687`, continue to the authentication step.
+The project was verified with **Neo4j Community 2026.10.2**. Use an existing local instance, or choose one of these setups:
 
-In a **separate PowerShell window**, change to the extracted folder containing `bin` and `conf`. Adjust the example path to match your installation.
+- **Docker.** Start Docker Desktop on Windows or macOS, or Docker Engine on Linux. Run the following single-line command. It publishes Bolt and HTTP on the local machine and saves the database in a named volume. For an existing container with this name, run `docker start crime-network-neo4j`.
 
-```powershell
-Set-Location 'E:\neo4j\neo4j-community-2026.10.2'
-$env:NEO4J_HOME = (Get-Location).Path
-.\bin\neo4j.bat console
+  ```sh
+  docker run --name crime-network-neo4j -d -p 127.0.0.1:7474:7474 -p 127.0.0.1:7687:7687 -v crime-network-neo4j-data:/data neo4j:2026.10.2
+  docker logs --follow crime-network-neo4j
+  ```
+
+  Wait for `Started.`. You can press Ctrl+C to exit the log viewer while the container continues to run. See the [Neo4j Docker guide](https://neo4j.com/docs/operations-manual/current/docker/introduction/).
+
+- **Native installation.** Follow the [Neo4j installation guide](https://neo4j.com/docs/operations-manual/current/installation/) for your platform. Install the required JDK where applicable and start the server. For an extracted distribution, the launch command from its root is `.\bin\neo4j.bat console` in Windows PowerShell or `./bin/neo4j console` in a macOS or Linux shell.
+
+### Verify the connection
+
+With the server running, open Cypher Shell. For Docker:
+
+```sh
+docker exec -it crime-network-neo4j cypher-shell -a bolt://localhost:7687 -u neo4j
 ```
 
-Wait for `Started.` and leave that window open. On a fresh install, open Cypher Shell from another PowerShell window, log in with username `neo4j` and initial password `neo4j`, and change it when prompted. Password keystrokes are hidden.
+For an extracted native install, run the equivalent command from its root: `.\bin\cypher-shell.bat -a bolt://localhost:7687 -u neo4j` on Windows or `./bin/cypher-shell -a bolt://localhost:7687 -u neo4j` on macOS or Linux.
 
-```powershell
-& 'E:\neo4j\neo4j-community-2026.10.2\bin\cypher-shell.bat' -a bolt://localhost:7687 -u neo4j
-```
+On a fresh default install, the initial password is `neo4j`. Set a new password when prompted. Password keystrokes are hidden. Run `RETURN 1 AS ok;` at the Cypher prompt and check for `1`. Type `:exit` to return to your shell.
 
-In Cypher Shell, run `RETURN 1 AS ok;`. A result of `1` confirms the connection. Type `:exit` to return to PowerShell.
+### Optional password reuse
 
-### Authenticate once per project PowerShell session
+Both Python scripts prompt for your Neo4j password by default. They reuse `NEO4J_PASSWORD` if it is set in the current shell. Set it only in your project shell if you want to avoid repeated prompts.
 
-In the **project** PowerShell window, optionally set the password for the Python scripts. Use the new Neo4j password when prompted.
+**Windows PowerShell**
 
 ```powershell
 $secret = Read-Host 'Neo4j password' -AsSecureString
@@ -91,12 +113,21 @@ $env:NEO4J_PASSWORD = [pscredential]::new('neo4j', $secret).GetNetworkCredential
 Remove-Variable secret
 ```
 
-Both scripts prompt if the variable is absent. Closing the window or running `Remove-Item Env:NEO4J_PASSWORD` clears the session setting.
+**macOS or Linux (Bash or Zsh)**
+
+```sh
+printf 'Neo4j password: '
+IFS= read -rs NEO4J_PASSWORD
+printf '\n'
+export NEO4J_PASSWORD
+```
+
+Close the shell to clear its session setting.
 
 ### Load the registry, events, and accepted matches
 
-```powershell
-& $py load_graph.py --events --matches
+```sh
+python load_graph.py --events --matches
 ```
 
 The default registry is always loaded. `--events` adds calls and transfers, and `--matches` adds only accepted decisions from `data/matches.json`. On a fresh graph using seed 42, expect **500 people, 500 phones, 500 accounts, 500 vehicles, 1,500 ownership links, 100,000 call links, and 20,000 transfer links**. The number of mention links depends on the matching results. Rerunning with the same dataset should preserve the counts. Use a fresh database for a different seed so old and new event records do not mix.
@@ -111,10 +142,10 @@ LIMIT 5;
 
 ## 6. Run Stage 5 analysis
 
-Back in the project PowerShell window, run:
+Back in the project terminal, run:
 
-```powershell
-& $py analyze_graph.py --score
+```sh
+python analyze_graph.py --score
 ```
 
 The command reads Neo4j and uses `data/incidents.csv` for incident times. It writes **`stage5_results.json`** in the current directory with person-to-person links, influence rankings, connector scores, call bursts, money circles, and the source IDs behind the results. `--score` adds the evaluation against `data/ground_truth.json`.
@@ -123,11 +154,11 @@ For seed 42, the verified reference run found **4,354 person pairs**, **four den
 
 ### Optional CSV-only run and multi-seed benchmark
 
-The CSV mode runs the same Python analysis without opening Neo4j. Use a distinct output path if you want to retain the live graph result.
+For a CSV-only check from a fresh checkout, complete Steps 1 and 2, then run the commands below. The CSV mode runs the same Python analysis without opening Neo4j. Use a distinct output path if you want to retain the live graph result.
 
-```powershell
-& $py analyze_graph.py --csv --score --output stage5_csv_results.json
-& $py benchmark_stage5.py --seeds 52 53 54 55 56 57 58 59 60 61
+```sh
+python analyze_graph.py --csv --score --output stage5_csv_results.json
+python benchmark_stage5.py --seeds 52 53 54 55 56 57 58 59 60 61
 ```
 
 The benchmark generates each seed in a temporary directory. It leaves your project data untouched.
@@ -137,9 +168,9 @@ The benchmark generates each seed in a temporary directory. It leaves your proje
 | Symptom | Check |
 |---|---|
 | `neo4j.bat` is not recognized | Run it from the extracted Neo4j folder containing `bin`. |
-| The Neo4j console seems stuck at `Started.` | The foreground server is running. Use the project PowerShell window for Python commands. |
+| The Neo4j console seems stuck at `Started.` | The foreground server is running. Use a separate terminal for Python commands. |
 | Python cannot connect to Bolt | Check that the server console is open and Cypher Shell can connect to `localhost:7687`. |
-| The loader or analyzer asks for a password again | Run `[bool]$env:NEO4J_PASSWORD` in the current project window. Set it there if it returns `False`. |
+| The loader or analyzer asks for a password again | Set the session variable in the same terminal where you run the Python scripts. |
 | `match.py` cannot find an extraction file | Complete both copy commands in Step 3. Running the extractor a second time replaces root-level `entities.json`. |
 | Stage 5 counts differ from the reference run | Check the generator seed and whether Neo4j contains a previous dataset. The graph, incident file, and answer key must represent the same run. |
 
