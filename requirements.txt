@@ -1,0 +1,5 @@
+spacy>=3.8,<3.9
+rapidfuzz>=3.0
+neo4j>=5.0
+flask>=3.0
+pytest>=8.0
