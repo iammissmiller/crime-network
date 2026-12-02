@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence pack — Crime Network Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/cna.css">
+<style>
+  body { background: #fff; background-image: none; }
+  .sheet { max-width: 1000px; margin: 0 auto; padding: 32px; }
+  .sheet table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+  .sheet th, .sheet td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid #D9D5CB; }
+  .sheet th { font-weight: 500; font-size: 9px; letter-spacing: .14em; color: #5B616C; }
+  .sheet h2 { font-family: var(--cp); font-size: 15px; letter-spacing: .1em; margin: 22px 0 0; text-transform: uppercase; }
+  .tools { display: flex; gap: 8px; justify-content: flex-end; }
+  @media print {
+    .tools { display: none; }
+    .sheet { padding: 0; max-width: none; }
+    .sheet h2 { break-after: avoid; }
+    tr { break-inside: avoid; }
+    @page { margin: 14mm; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"><div class="empty">Building the evidence pack…</div></div>
+<script src="/static/common.js"></script>
+<script src="/static/evidence.js"></script>
+</body>
+</html>

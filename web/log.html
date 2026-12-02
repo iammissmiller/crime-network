@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access log — Crime Network Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/cna.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main class="page" id="main">
+  <section class="panel strong enter" aria-labelledby="l-h" style="animation-delay:2.4s">
+    <div class="panel-head"><div><span class="num">01</span><h2 id="l-h">ACCESS LOG</h2><span class="mut" style="font-size:11px">who opened what, and when</span></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <label class="mid" style="font-size:11px">Officer <select id="f-officer" style="min-height:34px; background:var(--bg); border:1px solid var(--line2)"><option value="">All</option></select></label>
+        <label class="mid" style="font-size:11px">Action <select id="f-action" style="min-height:34px; background:var(--bg); border:1px solid var(--line2)"><option value="">All</option></select></label>
+      </div></div>
+    <p class="mut" style="margin:8px 0 0; font-size:11px" id="l-sub"></p>
+    <div style="overflow-x:auto; margin-top:12px"><table id="log" style="width:100%; min-width:760px; border-collapse:collapse; font-size:12px"></table></div>
+  </section>
+  <footer class="small"><span>ALL NAMES, NUMBERS AND RECORDS ARE SYNTHETIC · PROBLEM STATEMENT 26189</span><span>NAMES ARE TYPED IN THE BROWSER — NOT A LOGIN</span></footer>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/log.js"></script>
+</body>
+</html>

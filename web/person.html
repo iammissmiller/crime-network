@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Person file — Crime Network Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/cna.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main class="page" id="main">
+  <section class="panel strong enter" id="ident" aria-labelledby="pname" style="animation-delay:2.4s; border-left:8px solid var(--red)">
+    <div class="empty">Loading person…</div>
+  </section>
+
+  <div class="cols">
+    <section class="panel enter grow" aria-labelledby="web-h" style="animation-delay:2.5s">
+      <div class="panel-head"><div><span class="num">01</span><h2 id="web-h">THEIR WEB</h2><span class="mut" style="font-size:11px" id="web-sub">contacts by number of calls</span></div></div>
+      <div style="overflow-x:auto; margin-top:12px"><div class="webbox" id="ego" style="width:100%; min-width:620px; aspect-ratio:800/520"></div></div>
+      <div class="mid" style="display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:12px; font-size:11px" id="ego-legend"></div>
+    </section>
+    <div class="side">
+      <section class="panel enter" aria-labelledby="fl-h" style="animation-delay:2.62s">
+        <div class="panel-head"><div><span class="num">02</span><h2 id="fl-h">FIND LINK TO…</h2></div></div>
+        <p class="mid" style="margin:6px 0 0; font-size:12px" id="fl-text">Search a second person or number to see how they connect.</p>
+        <form id="fl-form" style="display:flex; gap:8px; margin-top:12px">
+          <label class="searchbox" style="flex:1 1 auto"><span class="sr-only">Second person, phone, account or vehicle</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+            <input type="search" id="fl-q" placeholder="Name, phone, account…" autocomplete="off"></label>
+          <button class="btn" type="submit">GO</button>
+        </form>
+        <div class="label" style="margin-top:14px">SUGGESTED</div>
+        <ul id="suggest" style="list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:6px"></ul>
+      </section>
+      <section class="panel enter" aria-labelledby="chk-h" style="animation-delay:2.74s">
+        <div class="panel-head"><div><span class="num">03</span><h2 id="chk-h">WHAT STANDS OUT</h2></div></div>
+        <ul id="checks" style="list-style:none; margin:10px 0 0; padding:0"></ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="cols">
+    <section class="panel enter grow" aria-labelledby="tl-h" style="animation-delay:2.86s">
+      <div class="panel-head"><div><span class="num">04</span><h2 id="tl-h">EVIDENCE TIMELINE</h2><span class="mut" style="font-size:11px">every item names its source record</span></div></div>
+      <div id="tl-chips" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px"></div>
+      <ul id="timeline" style="list-style:none; margin:12px 0 0; padding:0"></ul>
+    </section>
+    <div class="side">
+      <section class="panel enter" aria-labelledby="act-h" style="animation-delay:2.9s">
+        <div class="panel-head"><div><span class="num">05</span><h2 id="act-h">ACTIVITY</h2><span class="mut" style="font-size:11px">calls per day</span></div></div>
+        <div id="activity" style="margin-top:12px"></div>
+      </section>
+      <section class="panel enter" aria-labelledby="mo-h" style="animation-delay:2.96s">
+        <div class="panel-head"><div><span class="num">06</span><h2 id="mo-h">MONEY</h2></div></div>
+        <div id="money" style="margin-top:10px"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel enter" aria-labelledby="ct-h" style="animation-delay:3s">
+    <div class="panel-head"><div><span class="num">07</span><h2 id="ct-h">ALL CONTACTS</h2><span class="mut" style="font-size:11px" id="ct-sub"></span></div></div>
+    <div style="overflow-x:auto; margin-top:12px"><table id="contacts" style="width:100%; min-width:720px; border-collapse:collapse; font-size:12px"></table></div>
+  </section>
+  <footer class="small"><span>ALL NAMES, NUMBERS AND RECORDS ARE SYNTHETIC · PROBLEM STATEMENT 26189</span><span>SEED 42</span></footer>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/person.js"></script>
+</body>
+</html>

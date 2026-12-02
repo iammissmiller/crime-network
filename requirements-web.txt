@@ -1,0 +1,3 @@
+# Stage 6 web app
+flask>=3.0
+rapidfuzz>=3.0   # already used by match.py; search falls back to difflib without it

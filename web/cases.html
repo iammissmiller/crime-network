@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case linking — Crime Network Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/cna.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main class="page" id="main">
+  <section class="panel strong enter" id="head" style="animation-delay:2.4s; border-left:8px solid var(--red)">
+    <div class="empty">Loading…</div>
+  </section>
+
+  <div class="cols" id="detail" hidden style="align-items:flex-start">
+    <section class="panel enter grow" aria-labelledby="map-h" style="animation-delay:2.5s; flex-basis:520px">
+      <div class="panel-head"><div><span class="num">01</span><h2 id="map-h">SIMILAR CASES ELSEWHERE</h2><span class="mut" style="font-size:11px">across all stations</span></div></div>
+      <div style="overflow-x:auto; margin-top:12px"><div id="map" style="position:relative; min-width:420px; max-width:620px; margin:0 auto; aspect-ratio:560/620; background:#FBFAF7; border:1px solid #E3DFD5; overflow:hidden"></div></div>
+    </section>
+    <section class="panel enter" aria-labelledby="m-h" style="flex:1 1 420px; min-width:0; animation-delay:2.62s">
+      <div class="panel-head"><div><span class="num">02</span><h2 id="m-h">MATCHES</h2><span class="mut" style="font-size:11px" id="m-sub"></span></div></div>
+      <ol id="matches" style="list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:8px"></ol>
+      <details style="margin-top:12px; font-size:11px" class="mid"><summary style="cursor:pointer">How the score works</summary><div id="how" style="margin-top:6px"></div></details>
+    </section>
+  </div>
+
+  <div class="cols" id="detail2" hidden style="align-items:flex-start">
+    <section class="panel enter" aria-labelledby="s-h" style="flex:1 1 440px; min-width:0; animation-delay:2.8s">
+      <div class="panel-head"><div><span class="num">03</span><h2 id="s-h">SHARED SUSPECTS</h2><span class="mut" style="font-size:11px">named in, or tied to, the linked cases</span></div></div>
+      <ol class="tower" id="suspects" style="margin-top:14px"></ol>
+      <div id="lead"></div>
+    </section>
+    <section class="panel enter grow" aria-labelledby="b-h" style="animation-delay:2.9s; flex-basis:520px">
+      <div class="panel-head"><div><span class="num">04</span><h2 id="b-h">JOINT BOARD</h2><span class="mut" style="font-size:11px">stations working the linked cases</span></div></div>
+      <div style="overflow-x:auto; margin-top:12px"><table id="board" style="width:100%; min-width:640px; border-collapse:collapse; font-size:12px"></table></div>
+      <label for="note" class="label" style="display:block; margin-top:14px">SHARED NOTE TO ALL STATIONS</label>
+      <form id="note-form" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px">
+        <input id="note" type="text" maxlength="2000" placeholder="e.g. Check CCTV near the Surat scene for the suspect vehicle" style="flex:999 1 300px; min-height:44px; border:1px solid var(--line2); background:var(--bg); padding:0 12px">
+        <button class="btn" type="submit" style="flex:1 1 100px; background:var(--txt); color:var(--bg)">POST</button>
+      </form>
+      <div id="note-msg" style="font-size:11px; color:var(--red-t); margin-top:4px"></div>
+      <ul id="notes" style="list-style:none; margin:8px 0 0; padding:0"></ul>
+    </section>
+  </div>
+
+  <section class="panel enter" aria-labelledby="all-h" style="animation-delay:3s">
+    <div class="panel-head"><div><span class="num">05</span><h2 id="all-h">CASE REGISTER</h2><span class="mut" style="font-size:11px" id="all-sub"></span></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <label class="mid" style="font-size:11px">City <select id="f-city" style="min-height:34px; background:var(--bg); border:1px solid var(--line2)"><option value="">All</option></select></label>
+        <label class="mid" style="font-size:11px">Type <select id="f-type" style="min-height:34px; background:var(--bg); border:1px solid var(--line2)"><option value="">All</option></select></label>
+      </div></div>
+    <div style="overflow-x:auto; margin-top:12px"><table id="register" style="width:100%; min-width:760px; border-collapse:collapse; font-size:12px"></table></div>
+  </section>
+  <footer class="small"><span>ALL NAMES, NUMBERS AND RECORDS ARE SYNTHETIC · PROBLEM STATEMENT 26189</span><span>STATIONS AND CASES FROM generate.py</span></footer>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/cases.js"></script>
+</body>
+</html>

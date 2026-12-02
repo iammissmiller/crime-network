@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link finder — Crime Network Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/cna.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main class="page" id="main">
+  <section class="panel strong enter" aria-label="Find the link between two people" style="animation-delay:2.4s">
+    <form id="form" style="display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end">
+      <div style="flex:1 1 300px; min-width:0">
+        <label class="label" for="from">FROM</label>
+        <div class="searchbox" style="margin-top:4px; min-height:60px; border-left:8px solid var(--red)"><input id="from" type="search" autocomplete="off" placeholder="Name, ID, phone, account or vehicle" class="cp" style="font-size:18px"></div>
+        <div id="from-pick"></div>
+      </div>
+      <button type="button" id="swap" aria-label="Swap the two people" class="btn" style="min-height:60px; background:var(--txt); color:var(--bg)">⇄</button>
+      <div style="flex:1 1 300px; min-width:0">
+        <label class="label" for="to">TO</label>
+        <div class="searchbox" style="margin-top:4px; min-height:60px; border-left:8px solid var(--amb)"><input id="to" type="search" autocomplete="off" placeholder="Name, ID, phone, account or vehicle" class="cp" style="font-size:18px"></div>
+        <div id="to-pick"></div>
+      </div>
+      <button type="submit" class="btn primary" style="min-height:60px; flex:0 0 auto">FIND LINK</button>
+    </form>
+    <div id="summary" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:16px"></div>
+  </section>
+
+  <section class="panel enter" aria-labelledby="best-h" style="animation-delay:2.55s">
+    <div class="panel-head"><div><span class="num">01</span><h2 id="best-h">BEST ROUTE</h2><span class="mut" style="font-size:11px">shortest, with the most kinds of evidence</span></div><div id="best-actions" style="display:flex; gap:8px; flex-wrap:wrap"></div></div>
+    <div id="best" style="margin-top:14px"><div class="empty">Pick two people to see how they connect.</div></div>
+  </section>
+
+  <div class="cols">
+    <section class="panel enter grow" aria-labelledby="oth-h" style="animation-delay:2.7s">
+      <div class="panel-head"><div><span class="num">02</span><h2 id="oth-h">OTHER ROUTES</h2><span class="mut" id="oth-sub" style="font-size:11px"></span></div></div>
+      <ol class="tower" id="others" style="margin-top:14px"></ol>
+    </section>
+    <section class="panel enter" aria-labelledby="sh-h" style="flex:1 1 360px; min-width:0; animation-delay:2.8s">
+      <div class="panel-head"><div><span class="num">03</span><h2 id="sh-h">WHAT THEY SHARE</h2></div></div>
+      <ul id="shared" style="list-style:none; margin:10px 0 0; padding:0"></ul>
+    </section>
+  </div>
+  <footer class="small"><span>ALL NAMES, NUMBERS AND RECORDS ARE SYNTHETIC · PROBLEM STATEMENT 26189</span><span id="backend"></span></footer>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/link.js"></script>
+</body>
+</html>

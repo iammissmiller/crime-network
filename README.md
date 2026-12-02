@@ -1,6 +1,6 @@
 # AI-Powered Criminal Network Analysis System
 
-Minor project based on problem statement 26189. The project uses fictional data and is implemented through **Stage 5 — Graph Analysis and Evaluation**.
+Minor project based on problem statement 26189. The project uses fictional data and is implemented through **Stage 7 — Case Linking**, with an investigation web app in Stage 6.
 
 The pipeline extracts entities from FIRs and intelligence reports, matches mentions to a fictional registry, loads records and accepted matches into Neo4j, and produces rankings and pattern flags with source record IDs.
 
@@ -163,6 +163,51 @@ python benchmark_stage5.py --seeds 52 53 54 55 56 57 58 59 60 61
 
 The benchmark generates each seed in a temporary directory. It leaves your project data untouched.
 
+## 7. Run the Stage 6 investigation web app
+
+The app needs `data/` and `stage5_results.json` from the steps above. Install its two packages once:
+
+```sh
+python -m pip install -r requirements-web.txt
+python app.py
+```
+
+Open http://localhost:8000. The screens are Overview, Search, Person file, Link finder, Cases, Watchlist and Log. Stop the app with Ctrl+C, and restart it after changing any `.py` file.
+
+To search routes in Neo4j instead of the data files, keep the server running and start the app with `python app.py --neo4j`. It reuses `NEO4J_PASSWORD` or prompts for it.
+
+### Investigator tools
+
+- **Watchlist**: add someone on the Watchlist page or with WATCH + on a person file. Alerts cover new contacts with group members or flagged bridges, money with them, busy days, sightings and cases after a chosen date.
+- **Evidence pack**: EVIDENCE PACK on a person, case or link opens a printable page listing every source record ID, with a SHA-256 fingerprint. Use the browser's Print → Save as PDF.
+- **Access log**: the Log page shows who searched or opened what, and when.
+- **Shared notes**: each case board has notes shared by every linked station.
+
+These are saved in `app_data.db`, which stays local. Click the name box in the top bar to set the officer name used in the log. The name is typed in the browser and is not a login.
+
+## 8. Run Stage 7 case linking
+
+`generate.py` also writes `data/cases.csv`: 63 cases from 20 police stations, with one planted cross-city robbery series and three copycats.
+
+```sh
+python link_cases.py SYN-CASE-0041
+python link_cases.py --score
+python link_cases.py --seeds 62 63 64 65 66 67 68 69 70 71
+```
+
+The first command lists similar cases for one case, the second scores the planted series against the answer key, and the third benchmarks fresh datasets. For seed 42, the combined score finds **3 of 3 linked cases with no false alarms and no copycats**.
+
+## 9. Check the app against the answer key
+
+```sh
+python -m pip install pytest
+python -m pytest tests -q
+python evaluate_app.py
+python evaluate_app.py --seeds 52 53 54 55 56 57 58 59 60 61 --json evaluation.json
+```
+
+Expect **97 passed and 1 skipped**. The skipped test compares Neo4j routes with the data files and runs when `NEO4J_PASSWORD` is set. `evaluate_app.py` scores search, person roles, the link finder and case linking, with timings. Keep `evaluation.json` local unless you want it as evidence.
+
 ## Common problems
 
 | Symptom | Check |
@@ -172,6 +217,7 @@ The benchmark generates each seed in a temporary directory. It leaves your proje
 | Python cannot connect to Bolt | Check that the server console is open and Cypher Shell can connect to `localhost:7687`. |
 | The loader or analyzer asks for a password again | Set the session variable in the same terminal where you run the Python scripts. |
 | `match.py` cannot find an extraction file | Complete both copy commands in Step 3. Running the extractor a second time replaces root-level `entities.json`. |
+| The app shows "Couldn't load data" or old behaviour | Stop `python app.py` with Ctrl+C and start it again after code changes. |
 | Stage 5 counts differ from the reference run | Check the generator seed and whether Neo4j contains a previous dataset. The graph, incident file, and answer key must represent the same run. |
 
-The repository's `.gitignore` already covers `venv/`, `data/`, `entities.json`, and `stage5_results.json`. Keep the optional `stage5_csv_results.json` local as well.
+The repository's `.gitignore` already covers `venv/`, `data/`, `entities.json`, `stage5_results.json` and `app_data.db`. Keep the optional `stage5_csv_results.json` and `evaluation.json` local as well.

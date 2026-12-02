@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search — Crime Network Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/cna.css">
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main class="page">
+  <section class="panel strong enter" aria-label="Search" style="animation-delay:2.4s">
+    <form id="form" role="search" style="display:flex; flex-wrap:wrap; gap:12px">
+      <label class="searchbox" style="flex:999 1 420px; min-height:60px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        <span class="sr-only">Search a name, phone, account, vehicle or record ID</span>
+        <input id="q" type="search" name="q" autocomplete="off" placeholder="Name, phone, account, vehicle or record ID" class="cp" style="font-size:22px; letter-spacing:.04em">
+        <span id="kind" class="tag amb" hidden></span>
+      </label>
+      <button class="btn primary" type="submit" style="flex:1 1 140px; min-height:60px">SEARCH</button>
+    </form>
+    <div id="chips" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; align-items:center"></div>
+  </section>
+
+  <div class="cols">
+    <section class="panel enter grow" aria-labelledby="p-h" style="animation-delay:2.5s">
+      <div class="panel-head"><div><span class="num">01</span><h2 id="p-h">PEOPLE</h2><span class="mut" id="p-sub" style="font-size:11px"></span></div></div>
+      <div id="people" style="display:flex; flex-direction:column; gap:12px; margin-top:14px"><div class="empty">Type a name, phone, account, vehicle or record ID.</div></div>
+    </section>
+    <div class="side">
+      <section class="panel enter" aria-labelledby="h-h" style="animation-delay:2.62s">
+        <div class="panel-head"><div><span class="num">03</span><h2 id="h-h">WHAT YOU CAN SEARCH</h2></div></div>
+        <ul id="help" style="list-style:none; margin:10px 0 0; padding:0"></ul>
+      </section>
+      <section class="panel enter" aria-labelledby="r-h" style="animation-delay:2.74s">
+        <div class="panel-head"><div><span class="num">04</span><h2 id="r-h">RECENT</h2></div></div>
+        <ul id="recent" style="list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:6px"></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel enter" aria-labelledby="rec-h" style="animation-delay:2.8s">
+    <div class="panel-head"><div><span class="num">02</span><h2 id="rec-h">RECORDS</h2><span class="mut" style="font-size:11px">each record and how it was linked to a person</span></div></div>
+    <ul id="records" style="list-style:none; margin:10px 0 0; padding:0"></ul>
+  </section>
+  <footer class="small"><span>ALL NAMES, NUMBERS AND RECORDS ARE SYNTHETIC · PROBLEM STATEMENT 26189</span><span>SEED 42</span></footer>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/search.js"></script>
+</body>
+</html>

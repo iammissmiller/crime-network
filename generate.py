@@ -420,6 +420,141 @@ def write_additional_sources(seed, people, truth, directory, vehicles):
     truth["additional_source_person_matches"] = matches
 
 
+N_BACKGROUND_CASES = 56
+CITY_CODES = {"Delhi": "DEL", "Mumbai": "MUM", "Pune": "PUN", "Jaipur": "JPR", "Surat": "SRT",
+              "Lucknow": "LKO", "Kochi": "KOC", "Hyderabad": "HYD", "Ludhiana": "LDH", "Gurugram": "GGN"}
+CASE_COLUMNS = ("case_id", "station_id", "city", "reported_at", "crime_type", "description",
+                "suspect_phone", "suspect_vehicle", "suspect_account", "status", "incident_id")
+CASE_STATUSES = ("open", "under investigation", "chargesheet filed", "closed")
+CRIME_TYPES = ("robbery", "burglary", "vehicle theft", "cheating", "cyber fraud", "assault", "chain snatching")
+# The planted crew always works the same way; small wording changes keep it from being a copy.
+CREW_MO = [
+    ("Two men wearing helmets", "Two men in helmets and masks", "Two masked riders"),
+    ("arrived on a black motorcycle", "rode up on a dark motorcycle", "parked a motorcycle outside"),
+    ("around noon,", "in the late morning,", "during lunch hour,"),
+    ("threatened the jeweller with a knife,", "pulled a knife on the shop owner,", "showed a blade to the staff,"),
+    ("locked the staff in the back room", "shut the workers inside a storeroom", "locked everyone in the back room"),
+    ("and left with gold ornaments in under five minutes.", "and escaped with gold chains in about four minutes.",
+     "and fled with jewellery within minutes."),
+]
+# Copycats: same crime type, target and some of the same words, but a different way of working.
+COPYCAT_MO = [
+    ("Two men wearing helmets", "Two men in helmets", "Three masked men"),
+    ("broke the rear shutter of a jewellery shop", "cut open the back shutter of a jewellery shop",
+     "forced the rear door of a jeweller's shop"),
+    ("after midnight", "late at night", "in the early hours"),
+    ("and took gold ornaments from the display; no staff were inside.",
+     "and escaped with gold chains from the showcase while it was closed.",
+     "and fled with jewellery from the locker; the shop was empty."),
+]
+BACKGROUND_MO = {  # built from parts, so two background cases rarely read the same
+    "robbery": [("A man", "Two youths", "A group of three", "An unknown person"),
+                ("snatched a bag", "took cash", "grabbed a phone", "took a wallet"),
+                ("outside a bank", "at a bus stop", "near a petrol pump", "in a crowded market"),
+                ("and ran away.", "and escaped in an auto.", "and disappeared into a lane.", "at knifepoint.")],
+    "burglary": [("The lock of a flat", "A godown door", "A shop's side window", "The back door of a house"),
+                 ("was broken", "was forced open", "was cut", "was found open"),
+                 ("while the owners were away;", "overnight;", "during a wedding in the family;", "on a holiday;"),
+                 ("cash and a laptop are missing.", "copper wire was taken.", "mobile phones were stolen.",
+                  "jewellery and documents are missing.")],
+    "vehicle theft": [("A scooter", "A car", "A motorcycle", "A delivery van"),
+                      ("parked outside a hospital", "left in a residential parking lot", "parked near a college",
+                       "parked on the street overnight"),
+                      ("was stolen", "was driven away", "went missing", "was taken"),
+                      ("in the afternoon.", "using a duplicate key.", "while the owner was inside.", "before dawn.")],
+    "cheating": [("The complainant paid", "A buyer transferred", "A family gave", "A student paid"),
+                 ("an advance for a rented flat", "money for a used car", "a fee to a job agent",
+                  "a deposit for a loan"),
+                 ("that did not exist.", "and the seller stopped answering.", "who then disappeared.",
+                  "and received nothing.")],
+    "cyber fraud": [("The complainant", "A retired teacher", "A shop owner", "A student"),
+                    ("shared an OTP with a caller posing as bank staff", "paid on a fake shopping site",
+                     "installed an app from a text message link", "scanned a QR code sent by a buyer"),
+                    ("and lost money.", "and the account was emptied.", "and several payments went out.",
+                     "and the wallet balance was taken.")],
+    "assault": [("Two neighbours", "A shopkeeper and a customer", "A group of youths", "Two drivers"),
+                ("fought over parking", "argued about change", "clashed outside a bar", "quarrelled after an accident"),
+                ("and one was injured.", "and a man needed stitches.", "late at night.", "and the police were called.")],
+    "chain snatching": [("Two men on a scooter", "A rider", "A man on a motorcycle", "Two youths on a bike"),
+                        ("pulled a gold chain from", "snatched a chain from", "grabbed a mangalsutra from",
+                         "tore a chain off"),
+                        ("a woman walking home", "a pedestrian near a temple", "a jogger in a park",
+                         "an elderly woman at a bus stop"),
+                        ("and sped away.", "in the evening.", "early in the morning.", "and fled towards the highway.")],
+}
+
+
+def compose(rng, parts):
+    return " ".join(rng.choice(options) for options in parts)
+
+
+def dashed_vehicle(registration):
+    return f"{registration[:2]}-{registration[2:4]}-{registration[4:6]}-{registration[6:]}"
+
+
+def write_cases(rng, people, truth, directory):
+    """Police-station case register with one planted cross-station series (the answer key)."""
+    incident = next(csv.DictReader((directory / "incidents.csv").open(encoding="utf-8")))
+    incident_at = datetime.fromisoformat(incident["timestamp"])
+    stations = {city: [f"PS-{code}-{n:02d}" for n in rng.sample(range(1, 13), 2)]
+                for city, code in CITY_CODES.items()}
+    crew = truth["groups"][truth["call_burst"]["group_id"]]
+    in_groups = {p for members in truth["groups"].values() for p in members}
+    outsiders = [p for p in people if p["person_id"] not in in_groups and p["person_id"] != truth["middleman"]["person_id"]]
+    by_id = {p["person_id"]: p for p in people}
+    cases = []
+
+    def add(kind, city, when, crime_type, description, suspect=None, field=None, incident_id=""):
+        row = {"station_id": rng.choice(stations[city]), "city": city,
+               "reported_at": when.isoformat(timespec="seconds"), "crime_type": crime_type,
+               "description": description, "suspect_phone": "", "suspect_vehicle": "", "suspect_account": "",
+               "status": rng.choice(CASE_STATUSES), "incident_id": incident_id}
+        if suspect:
+            value = {"suspect_phone": suspect["phone"], "suspect_vehicle": dashed_vehicle(suspect["vehicle"]),
+                     "suspect_account": suspect["account"]}[field]
+            row[field] = value
+        cases.append((kind, row, suspect["person_id"] if suspect else None))
+
+    # The series: the incident itself plus three more robberies by the same crew in other cities.
+    add("series", incident["location"], incident_at, "robbery", compose(rng, CREW_MO), incident_id=incident["incident_id"])
+    other_cities = [c for c in CITY_CODES if c != incident["location"]]
+    for offset, field in zip(rng.sample([-9, -7, -4, 3, 5, 8, 10], 3), ("suspect_vehicle", "suspect_phone", None)):
+        when = incident_at + timedelta(days=offset, hours=rng.randint(-1, 1), minutes=rng.randint(0, 50))
+        suspect = by_id[rng.choice(crew)] if field else None
+        add("series", other_cities.pop(rng.randrange(len(other_cities))), when, "robbery",
+            compose(rng, CREW_MO), suspect, field)
+    # Copycats: same type and target, close in time, but a different way of working and no shared people.
+    for _ in range(3):
+        when = incident_at + timedelta(days=rng.randint(-6, 6), hours=rng.randint(-12, 12))
+        suspect = rng.choice(outsiders) if rng.random() < 0.5 else None
+        add("copycat", rng.choice(list(CITY_CODES)), when, "robbery", compose(rng, COPYCAT_MO),
+            suspect, "suspect_vehicle" if suspect else None)
+    # Background cases across all stations and the whole month.
+    for _ in range(N_BACKGROUND_CASES):
+        crime_type = rng.choice(CRIME_TYPES)
+        when = SOURCE_START + timedelta(minutes=rng.randrange(31 * 24 * 60))
+        suspect = rng.choice(outsiders) if rng.random() < 0.3 else None
+        field = rng.choice(("suspect_phone", "suspect_vehicle", "suspect_account")) if suspect else None
+        add("background", rng.choice(list(CITY_CODES)), when, crime_type,
+            compose(rng, BACKGROUND_MO[crime_type]), suspect, field)
+
+    cases.sort(key=lambda c: c[1]["reported_at"])
+    series, copycats = [], []
+    for i, (kind, row, _) in enumerate(cases, 1):
+        row["case_id"] = f"SYN-CASE-{i:04d}"
+        if kind == "series":
+            series.append(row["case_id"])
+        elif kind == "copycat":
+            copycats.append(row["case_id"])
+    write_source_csv(directory / "cases.csv", CASE_COLUMNS, [row for _, row, _ in cases])
+    anchor = next(row["case_id"] for kind, row, _ in cases if row["incident_id"])
+    truth["case_series"] = {
+        "anchor": anchor, "crew_group": truth["call_burst"]["group_id"], "series": series, "copycats": copycats,
+        "suspects": {row["case_id"]: pid for kind, row, pid in cases if kind == "series" and pid},
+    }
+    return len(cases)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=SEED)
@@ -467,6 +602,8 @@ def main():
     fir_rng = random.Random(f"firs:{args.seed}")
     write_firs(fir_rng, people, truth, args.firs, DATA, vehicles)
     write_additional_sources(args.seed, people, truth, DATA, vehicles)
+    # Separate RNG and written last, so every earlier file stays exactly the same.
+    case_count = write_cases(random.Random(f"cases:{args.seed}"), people, truth, DATA)
     # Kept separate: analysis code must never read this file
     (DATA / "ground_truth.json").write_text(
         json.dumps(truth, indent=2), encoding="utf-8")
@@ -483,6 +620,7 @@ def main():
     print(f"Social media posts: {N_SOCIAL_POSTS:,}")
     print(f"Criminal history entries: {N_HISTORY:,}")
     print(f"Intelligence reports: {N_INTELLIGENCE:,}")
+    print(f"Police cases: {case_count} ({len(truth['case_series']['series'])} in the planted series)")
     print(f"Middleman: {truth['middleman']['person_id']}")
 
 

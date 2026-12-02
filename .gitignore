@@ -4,3 +4,6 @@ entities.json
 .env
 data/
 stage5_results.json
+
+app_data.db
+PROGRESS.md
